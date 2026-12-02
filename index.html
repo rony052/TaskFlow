@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Gestión de Tareas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE INICIO DE SESIÓN -->
+    <section id="loginSection" class="login-section">
+        <div class="login-card">
+            <h1>TaskFlow</h1>
+            <p>Sistema de Gestión de Tareas</p>
+
+            <h2>Iniciar sesión</h2>
+
+            <form id="loginForm">
+                <label for="loginEmail">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Ingresa tu correo"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="loginPassword">Contraseña</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Ingresa tu contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Iniciar sesión
+                </button>
+
+                <p id="loginError" class="login-error" hidden>
+                    Correo o contraseña incorrectos.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="appContainer" hidden>
+
+        <header class="header">
+            <div class="container">
+                <h1>TaskFlow</h1>
+                <p>Sistema de Gestión de Tareas</p>
+
+                <button type="button" id="logoutButton">
+                    Cerrar sesión
+                </button>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <section class="summary">
+                <div class="summary-card">
+                    <h3>Total de tareas</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Pendientes</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Completadas</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2 id="formTitle">Registrar nueva tarea</h2>
+
+                <form id="taskForm">
+                    <input type="hidden" id="taskId">
+
+                    <label for="taskName">Nombre de la tarea</label>
+                    <input
+                        type="text"
+                        id="taskName"
+                        placeholder="Escribe el nombre de la tarea"
+                        required
+                    >
+
+                    <label for="taskDescription">Descripción</label>
+                    <textarea
+                        id="taskDescription"
+                        placeholder="Describe la tarea"
+                        required
+                    ></textarea>
+
+                    <label for="taskDate">Fecha de vencimiento</label>
+                    <input type="date" id="taskDate" required>
+
+                    <label for="taskPriority">Prioridad</label>
+                    <select id="taskPriority" required>
+                        <option value="">Selecciona una prioridad</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+
+                    <button type="submit" id="submitButton">
+                        Guardar tarea
+                    </button>
+
+                    <button type="button" id="cancelButton" hidden>
+                        Cancelar edición
+                    </button>
+                </form>
+            </section>
+
+            <section class="tasks-section">
+                <h2>Lista de tareas</h2>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Buscar tarea..."
+                >
+
+                <div id="taskList">
+                    <p id="emptyMessage">No hay tareas registradas.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
